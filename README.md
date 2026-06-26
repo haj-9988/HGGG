@@ -126,8 +126,8 @@ docs/
   research/         # Extraction output & component specs
   design-references/ # Screenshots
 scripts/
-  sync-agent-rules.sh  # Regenerate agent instruction files
-  sync-skills.mjs      # Regenerate /clone-website for all platforms
+  sync.mjs             # Regenerate all platform-specific files
+  pkg-run.sh           # Shared package-manager detection for Docker
 AGENTS.md           # Agent instructions (single source of truth)
 CLAUDE.md           # Claude Code config (imports AGENTS.md)
 GEMINI.md           # Gemini CLI config (imports AGENTS.md)
@@ -154,12 +154,13 @@ docker compose up dev --build # run the app in dev mode on port 3001
 
 Two source-of-truth files power all platform support. Edit the source, then run the sync script:
 
-| What                   | Source of truth                         | Sync command                       |
-| ---------------------- | --------------------------------------- | ---------------------------------- |
-| Project instructions   | `AGENTS.md`                             | `bash scripts/sync-agent-rules.sh` |
-| `/clone-website` skill | `.claude/skills/clone-website/SKILL.md` | `node scripts/sync-skills.mjs`     |
+| What                   | Source of truth                         | Sync command                    |
+| ---------------------- | --------------------------------------- | ------------------------------- |
+| Everything             | Both                                    | `node scripts/sync.mjs`        |
+| Project instructions   | `AGENTS.md`                             | `node scripts/sync.mjs rules`  |
+| `/clone-website` skill | `.claude/skills/clone-website/SKILL.md` | `node scripts/sync.mjs skills` |
 
-Each script regenerates the platform-specific copies automatically. Agents that read the source files natively need no regeneration.
+The unified sync script regenerates the platform-specific copies automatically. Agents that read the source files natively need no regeneration.
 
 
 ## Star History

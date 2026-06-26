@@ -13,7 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.3.1] - 2026-03-29
 
 ### Fixed
-- `sync-agent-rules.sh` failing to resolve `@file` imports on Windows due to CRLF line endings — platform instruction files now correctly inline the Inspection Guide content
+- `sync-agent-rules.sh` (now `sync.mjs`) failing to resolve `@file` imports on Windows due to CRLF line endings — platform instruction files now correctly inline the Inspection Guide content
 
 ## [0.3.0] - 2026-03-29
 
@@ -28,7 +28,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Streamlined PR template — removed redundant checklist items and screenshots section
 - Improved project description and README — clearer use cases, limitations, and modern wording
 - Refined documentation and agent rules across all platforms for clarity and consistency
-- Fixed CRLF handling in `sync-skills.mjs` for reliable Windows operation
+- Fixed CRLF handling in `sync-skills.mjs` (now `sync.mjs`) for reliable Windows operation
 
 ### Removed
 - Outdated use case from README documentation
@@ -38,8 +38,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Multi-platform AI agent support: Claude Code, Codex CLI, OpenCode, GitHub Copilot, Cursor, Windsurf, Gemini CLI, Cline/Roo Code, Continue, Amazon Q, Augment Code, Aider
 - Platform-specific instruction files and `/clone-website` skill for each supported agent
-- `scripts/sync-agent-rules.sh` to regenerate platform instruction files from AGENTS.md
-- `scripts/sync-skills.mjs` to regenerate `/clone-website` skill across all platforms
+- `scripts/sync.mjs` — unified sync script (replaces `sync-agent-rules.sh` and `sync-skills.mjs`) to regenerate all platform-specific files
 - GEMINI.md for Gemini CLI configuration
 - Supported Platforms table in README
 - "Updating for Other Platforms" documentation section in README

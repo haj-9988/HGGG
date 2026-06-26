@@ -1,3 +1,18 @@
+x-env-files: &env-files
+  env_file:
+    - path: .env.local
+      required: false
+    - path: .env
+      required: false
+
+x-healthcheck: &healthcheck
+  healthcheck:
+    test: ["CMD-SHELL", "wget -qO- http://localhost:3000/ || exit 1"]
+    interval: 30s
+    timeout: 10s
+    retries: 3
+    start_period: 10s
+
 services:
   app:
     build:
@@ -12,17 +27,7 @@ services:
     environment:
       - NODE_ENV=production
       - NEXT_TELEMETRY_DISABLED=1
-    env_file:
-      - path: .env.local
-        required: false
-      - path: .env
-        required: false
-    healthcheck:
-      test: ["CMD-SHELL", "wget -qO- http://localhost:3000/ || exit 1"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 10s
+    <<: [*env-files, *healthcheck]
 
   dev:
     build:
@@ -36,18 +41,8 @@ services:
     environment:
       - NODE_ENV=development
       - NEXT_TELEMETRY_DISABLED=1
-    env_file:
-      - path: .env.local
-        required: false
-      - path: .env
-        required: false
+    <<: [*env-files, *healthcheck]
     volumes:
       - .:/app
       - /app/node_modules
       - /app/.next
-    healthcheck:
-      test: ["CMD-SHELL", "wget -qO- http://localhost:3000/ || exit 1"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 15s

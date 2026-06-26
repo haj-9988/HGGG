@@ -19,8 +19,9 @@ const SOURCE = join(ROOT, '.claude', 'skills', 'clone-website', 'SKILL.md');
 let raw;
 try {
   raw = readFileSync(SOURCE, 'utf8').replace(/\r\n/g, '\n');
-} catch {
+} catch (error) {
   console.error(`Error: Source skill not found at .claude/skills/clone-website/SKILL.md`);
+  console.error(`  Cause: ${error instanceof Error ? error.message : String(error)}`);
   process.exit(1);
 }
 
@@ -37,9 +38,14 @@ const shortDesc = 'Reverse-engineer and clone any website as a pixel-perfect rep
 
 function write(relPath, content) {
   const full = join(ROOT, relPath);
-  mkdirSync(dirname(full), { recursive: true });
-  writeFileSync(full, content, 'utf8');
-  console.log(`  \u2713 ${relPath}`);
+  try {
+    mkdirSync(dirname(full), { recursive: true });
+    writeFileSync(full, content, 'utf8');
+    console.log(`  \u2713 ${relPath}`);
+  } catch (error) {
+    console.error(`  \u2717 ${relPath}: ${error instanceof Error ? error.message : String(error)}`);
+    process.exitCode = 1;
+  }
 }
 
 const HEADER =

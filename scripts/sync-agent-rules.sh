@@ -42,6 +42,7 @@ resolve_imports() {
         cat "$resolved"
         echo ""
       else
+        echo "Warning: imported file not found: $import_path (resolved to $resolved)" >&2
         echo "<!-- Import not found: $import_path -->"
       fi
     else
@@ -59,8 +60,14 @@ HEADER="<!-- AUTO-GENERATED from AGENTS.md — do not edit directly.
 write_file() {
   local target="$1"
   local content="$2"
-  mkdir -p "$(dirname "$target")"
-  printf '%s\n\n%s\n' "$HEADER" "$content" > "$target"
+  if ! mkdir -p "$(dirname "$target")"; then
+    echo "Error: failed to create directory for $target" >&2
+    exit 1
+  fi
+  if ! printf '%s\n\n%s\n' "$HEADER" "$content" > "$target"; then
+    echo "Error: failed to write $target" >&2
+    exit 1
+  fi
   echo "  ✓ $target"
 }
 
